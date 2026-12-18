@@ -65,6 +65,3 @@ Semua pemeriksaan dilakukan di server (service/action/route handler), bukan hany
 - BR-10 Tanggal rencana kembali ≥ tanggal pinjam.
 - BR-11 Data transaksi/persetujuan/riwayat tidak dihapus.
 - BR-12 Status operasional aset: `tersedia`, `dipinjam`, `pemeliharaan`, `nonaktif`.
-
-## 6. Kebutuhan yang Belum Pasti
-Lihat asumsi A1–A7 di `project-plan.md`.
