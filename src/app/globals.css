@@ -1,0 +1,385 @@
+/* @copy right */
+/* @renwidjaya */
+/* www.renwidjaya.my.id */
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Warna: terang (bawaan) ---------- */
+:root {
+  --background: #f6f4ef;
+  --foreground: #1c2333;
+  --card: #fffefb;
+  --border: #e7e2d8;
+  --muted: #efebe2;
+  --primary: #2b59d9;
+  --primary-foreground: #ffffff;
+  --success: #17835a;
+  --warning: #f2b01e;
+  --warning-text: #8a6500;
+  --danger: #c5303d;
+  --neutral: #596270;
+  color-scheme: light;
+}
+
+/* ---------- Warna: gelap ---------- */
+.dark {
+  --background: #0e1320;
+  --foreground: #e7ebf5;
+  --card: #161c2c;
+  --border: #283047;
+  --muted: #1f2639;
+  --primary: #7a9dff;
+  --primary-foreground: #0e1320;
+  --success: #3ecf94;
+  --warning: #f5c04a;
+  --warning-text: #f5c04a;
+  --danger: #ff7480;
+  --neutral: #9aa4bb;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
+  --color-danger: var(--danger);
+  --color-neutral: var(--neutral);
+  --font-sans: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--background);
+  overflow-x: clip;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* ---------- Animasi ---------- */
+@keyframes masuk-naik {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes masuk-kiri {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes muncul {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes membesar {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheet-naik {
+  from {
+    opacity: 0.6;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes toast-masuk {
+  0% {
+    opacity: 0;
+    transform: translateY(-120%) scale(0.88);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes toast-keluar {
+  to {
+    opacity: 0;
+    transform: translateY(-90%) scale(0.92);
+  }
+}
+@keyframes isi-donat {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+@keyframes cincin {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+@keyframes isi-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes surut {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes goyang {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-9px);
+  }
+  36% {
+    transform: translateX(8px);
+  }
+  54% {
+    transform: translateX(-6px);
+  }
+  72% {
+    transform: translateX(4px);
+  }
+}
+@keyframes melayang {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+@keyframes melayang-lambat {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(18px, -22px) scale(1.06);
+  }
+}
+@keyframes gambar-garis {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes letup {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes lonceng {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(14deg);
+  }
+  30% {
+    transform: rotate(-12deg);
+  }
+  45% {
+    transform: rotate(8deg);
+  }
+  60% {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes rakit-kubus {
+  from {
+    opacity: 0;
+    transform: translateY(-9px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes denyut {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.88);
+  }
+}
+@keyframes kilau {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.animate-masuk {
+  animation: masuk-naik 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-masuk-kiri {
+  animation: masuk-kiri 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-muncul {
+  animation: muncul 0.35s ease both;
+}
+.animate-membesar {
+  animation: membesar 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-goyang {
+  animation: goyang 0.5s ease both;
+}
+.animate-melayang {
+  animation: melayang 7s ease-in-out infinite;
+}
+.animate-melayang-lambat {
+  animation: melayang-lambat 11s ease-in-out infinite;
+}
+.animate-lonceng {
+  animation: lonceng 1.6s ease-in-out 1s 2;
+  transform-origin: 50% 10%;
+}
+.animate-denyut {
+  animation: denyut 2s ease-in-out infinite;
+}
+.animate-isi-bar {
+  transform-origin: left;
+  animation: isi-bar 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.kerangka {
+  background: linear-gradient(90deg, var(--muted) 25%, var(--border) 50%, var(--muted) 75%);
+  background-size: 200% 100%;
+  animation: kilau 1.4s linear infinite;
+}
+
+/* Elemen berurutan masuk satu per satu: atur --urut lewat style. */
+.urut {
+  animation: masuk-naik 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--urut, 0) * 60ms);
+}
+
+/* Dialog bawaan browser */
+dialog[open] {
+  animation: membesar 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (max-width: 639px) {
+  dialog[open] {
+    animation: sheet-naik 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+dialog[open]::backdrop {
+  animation: muncul 0.25s ease both;
+  backdrop-filter: blur(3px);
+}
+
+/* Gulir yang halus, kecuali pengguna meminta gerak dikurangi. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Cetak: selalu terang, tanpa animasi ---------- */
+@page {
+  size: A4 landscape;
+  margin: 12mm;
+}
+
+@media print {
+  :root,
+  .dark {
+    --background: #ffffff;
+    --foreground: #111827;
+    --card: #ffffff;
+    --border: #d1d5db;
+    --muted: #f3f4f6;
+    --primary: #1d4ed8;
+    --primary-foreground: #ffffff;
+    --success: #15803d;
+    --warning: #ca8a04;
+    --warning-text: #8a6500;
+    --danger: #b91c1c;
+    --neutral: #4b5563;
+    color-scheme: light;
+  }
+  aside,
+  header,
+  .tanpa-cetak {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}
