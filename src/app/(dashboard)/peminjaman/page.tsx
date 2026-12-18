@@ -6,6 +6,7 @@ import { Eye, Plus } from "lucide-react";
 import Link from "next/link";
 import { DataTable, type Kolom } from "@/components/shared/data-table";
 import { FilterDropdown } from "@/components/shared/filter-dropdown";
+import { FilterBar } from "@/components/shared/filter-bar";
 import { PageHeader } from "@/components/shared/page-header";
 import { Pagination } from "@/components/shared/pagination";
 import { SearchInput } from "@/components/shared/search-input";
@@ -81,8 +82,8 @@ export default async function HalamanPeminjaman({ searchParams }: { searchParams
           ) : null
         }
       />
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <SearchInput placeholder="Cari peminjam, tujuan, kode atau nama aset..." />
+      <FilterBar>
+        <SearchInput placeholder="Cari peminjam, tujuan, atau aset..." />
         <FilterDropdown
           nama="status"
           label="Status"
@@ -95,7 +96,7 @@ export default async function HalamanPeminjaman({ searchParams }: { searchParams
             { nilai: "CANCELLED", label: "Dibatalkan" },
           ]}
         />
-      </div>
+      </FilterBar>
       <DataTable
         kolom={kolom}
         data={data}

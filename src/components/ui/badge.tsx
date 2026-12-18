@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils/cn";
 
-const varianBadge = cva("inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold", {
+const varianBadge = cva("inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold", {
   variants: {
     nada: {
       sukses: "bg-success/10 text-success",

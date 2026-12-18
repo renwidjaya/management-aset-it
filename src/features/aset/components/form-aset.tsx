@@ -12,6 +12,8 @@ import { StatusBadge } from "@/components/shared/status-badge";
 import { tampilkanToast } from "@/components/shared/toast";
 import { Button, varianTombol } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { InputRupiah } from "@/components/ui/input-rupiah";
+import { InputTanggal } from "@/components/ui/input-tanggal";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import type { OpsiKategori } from "@/features/kategori/types";
 import { skemaAset } from "@/lib/validations/aset";
@@ -205,21 +207,21 @@ export function FormAset({ id, nilaiAwal, kategori, lokasi, statusTerkunci = nul
         </CardHeader>
         <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField label="Tanggal pembelian" htmlFor="tanggalPembelian" galat={e.tanggalPembelian?.message}>
-            <Input id="tanggalPembelian" type="date" {...register("tanggalPembelian")} />
+            <InputTanggal id="tanggalPembelian" {...register("tanggalPembelian")} />
           </FormField>
           <FormField label="Masa aset (bulan)" htmlFor="masaAset" galat={e.masaAset?.message} petunjuk="Jangka pemakaian, mis. 36 untuk 3 tahun.">
             <Input id="masaAset" type="number" min={1} step={1} inputMode="numeric" {...register("masaAset")} />
           </FormField>
           <FormField label="Nilai beli (Rp)" htmlFor="nilaiBeli" galat={e.nilaiBeli?.message}>
-            <Input id="nilaiBeli" type="number" min={0} step="0.01" inputMode="decimal" {...register("nilaiBeli")} />
+            <InputRupiah id="nilaiBeli" {...register("nilaiBeli")} />
           </FormField>
           <FormField label="Estimasi nilai jual (Rp)" htmlFor="nilaiJual" galat={e.nilaiJual?.message}>
-            <Input id="nilaiJual" type="number" min={0} step="0.01" inputMode="decimal" {...register("nilaiJual")} />
+            <InputRupiah id="nilaiJual" {...register("nilaiJual")} />
           </FormField>
         </CardContent>
       </Card>
 
-      <div className="flex justify-end gap-2">
+      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <Link href={modeUbah ? `/aset/${id}` : "/aset"} className={varianTombol({ varian: "garis" })}>
           Batal
         </Link>

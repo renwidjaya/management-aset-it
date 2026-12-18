@@ -7,7 +7,7 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils/cn";
 
 export const varianTombol = cva(
-  "inline-flex select-none items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-all duration-150 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex select-none items-center whitespace-nowrap justify-center gap-2 rounded-xl text-sm font-semibold transition-all duration-150 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       varian: {

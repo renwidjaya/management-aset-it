@@ -28,7 +28,7 @@ export function DashboardShell({
       </aside>
 
       {menuTerbuka ? (
-        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
           <button type="button" aria-label="Tutup menu" className="absolute inset-0 animate-muncul bg-black/50 backdrop-blur-sm" onClick={() => setMenuTerbuka(false)} />
           <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] animate-masuk-kiri border-r border-border shadow-2xl">
             <Sidebar peran={pengguna.peran} onNavigasi={() => setMenuTerbuka(false)} />

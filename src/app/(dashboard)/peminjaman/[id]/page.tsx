@@ -32,7 +32,7 @@ function Baris({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid grid-cols-1 gap-1 py-2 sm:grid-cols-3 sm:gap-4">
       <dt className="text-sm text-neutral">{label}</dt>
-      <dd className="text-sm sm:col-span-2">{children || <span className="text-neutral">-</span>}</dd>
+      <dd className="min-w-0 break-words text-sm font-medium max-lg:[&_a]:inline-block max-lg:[&_a]:py-1.5 sm:col-span-2 sm:font-normal">{children || <span className="text-neutral">-</span>}</dd>
     </div>
   );
 }
@@ -55,6 +55,7 @@ export default async function HalamanDetailPeminjaman({ params }: { params: Prom
     <>
       <PageHeader
         judul={`Peminjaman ${p.kodeAset}`}
+        labelJalur={{ href: `/peminjaman/${p.id}`, label: p.kodeAset }}
         deskripsi={`${p.namaAset} · ${p.namaPeminjam}`}
         aksi={
           <>

@@ -9,7 +9,6 @@ import { PageHeader } from "@/components/shared/page-header";
 import { EmptyState } from "@/components/shared/states";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { varianTombol } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import type { PeminjamanDto } from "@/features/peminjaman/types";
 import type { KeputusanTerbaruDto } from "@/features/persetujuan/types";
 import { formatTanggal, formatWaktu } from "@/lib/utils/format";
@@ -77,12 +76,10 @@ export default async function HalamanPersetujuan() {
         kunciBaris={(p) => p.id}
         kosong={<EmptyState judul="Tidak ada pengajuan yang menunggu" deskripsi="Pengajuan baru dari Admin akan muncul di sini." />}
       />
-      <Card className="mt-8">
-        <CardHeader>
-          <CardTitle>Keputusan terbaru</CardTitle>
-        </CardHeader>
+      <section className="mt-8">
+        <h2 className="mb-3 text-base font-bold">Keputusan terbaru</h2>
         <DataTable kolom={kolomRiwayat} data={terbaru} kunciBaris={(k) => k.id} kosong={<EmptyState judul="Belum ada keputusan" />} />
-      </Card>
+      </section>
     </>
   );
 }

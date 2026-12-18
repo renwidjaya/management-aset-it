@@ -6,6 +6,7 @@ import { Eye, Pencil, Plus } from "lucide-react";
 import Link from "next/link";
 import { DataTable, type Kolom } from "@/components/shared/data-table";
 import { FilterDropdown } from "@/components/shared/filter-dropdown";
+import { FilterBar } from "@/components/shared/filter-bar";
 import { PageHeader } from "@/components/shared/page-header";
 import { Pagination } from "@/components/shared/pagination";
 import { SearchInput } from "@/components/shared/search-input";
@@ -96,7 +97,7 @@ export default async function HalamanAset({ searchParams }: { searchParams: Prom
           ) : null
         }
       />
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <FilterBar>
         <SearchInput placeholder="Cari kode, nama, merek, nomor seri..." />
         <FilterDropdown nama="kategori" label="Kategori" opsi={daftarKategori.map((k) => ({ nilai: String(k.id), label: k.nama }))} />
         <FilterDropdown
@@ -117,7 +118,7 @@ export default async function HalamanAset({ searchParams }: { searchParams: Prom
             { nilai: "nonaktif", label: "Nonaktif" },
           ]}
         />
-      </div>
+      </FilterBar>
       <DataTable
         kolom={kolom}
         data={data}

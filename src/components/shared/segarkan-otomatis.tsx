@@ -43,7 +43,7 @@ export function SegarkanOtomatis() {
       onClick={segarkan}
       disabled={memuat}
       title="Data diperbarui otomatis setiap menit"
-      className="group flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-xs font-semibold text-neutral shadow-sm transition-all hover:-translate-y-px hover:text-foreground active:scale-95"
+      className="group flex items-center gap-2 max-sm:flex-none! max-sm:py-2.5 rounded-full border border-border bg-card px-3.5 py-2 text-xs font-semibold text-neutral shadow-sm transition-all hover:-translate-y-px hover:text-foreground active:scale-95"
     >
       <RefreshCw className={cn("h-3.5 w-3.5 transition-transform duration-500 group-hover:rotate-180", memuat && "animate-spin")} aria-hidden />
       {terakhir ? `Diperbarui ${terakhir}` : "Perbarui data"}

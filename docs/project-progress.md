@@ -35,3 +35,29 @@ contoh kredensial pernah dibagikan (lihat docs/security-review.md temuan #1).
 - `yarn db:setup` = migrasi + seed referensi + akun admin/kepala cabang + data contoh. Idempotent.
 - Data contoh ada di `db/contoh/` (terpisah dari `db/seeds`, ditolak bila `NODE_ENV=production`): 3 lokasi, 10 aset, 5 peminjaman (aktif, selesai, 2 menunggu persetujuan, ditolak), 2 pemeliharaan, riwayat, dan 1 komentar.
 - `AUTH_SECRET` wajib ada di `.env`; tanpa itu halaman login menampilkan error `MissingSecret`.
+
+## Responsif ponsel/tablet
+
+- Bilah navigasi bawah (ponsel) + drawer "Menu"; header memakai lambang di ponsel.
+- Tabel menjadi kartu bertumpuk di bawah 768 px (DOM tunggal, tanpa menggandakan dialog).
+- Dialog menjadi lembar yang naik dari bawah di ponsel; tombol bertumpuk penuh.
+- Input/tombol membesar di layar sentuh (`pointer-coarse`), font input 16 px agar iOS/iPad tidak zoom otomatis.
+- Semua grid satu kolom memakai `grid-cols-1` (kolom `minmax(0,1fr)`) agar isi lebar tidak mendorong halaman melebar.
+- Diuji di 360, 390, dan 768 px: tanpa overflow horizontal.
+
+## Lonceng notifikasi
+
+- `GET /api/v1/notifikasi` (izin `dashboard.lihat`): Kepala Cabang = pengajuan menunggu keputusan; Admin = keputusan terbaru atas pengajuan. Lencana angka hanya untuk Kepala Cabang (belum ada status "dibaca").
+- `LoncengNotifikasi` di header: panel dropdown (desktop) / kartu di bawah header (ponsel); tutup dengan klik di luar, Esc, atau memilih item.
+
+## Select dan pemilih tanggal kustom
+
+- `Select` (src/components/ui/select.tsx): pengganti `<select>` dengan tampilan sendiri; kolom cari muncul otomatis bila pilihan lebih dari 7 (atau `cari`). Dipakai persis seperti `<select>` (children `<option>`, `name`, `defaultValue`/`value`, `register()` react-hook-form).
+- `InputTanggal` (src/components/ui/input-tanggal.tsx): kalender bahasa Indonesia (minggu mulai Senin, pilih bulan/tahun, tombol Hari ini/Hapus, navigasi keyboard), nilai `YYYY-MM-DD`. Mendukung `min`/`max`.
+- Keduanya menyimpan nilai di `<input>` tersembunyi sehingga kompatibel dengan form biasa (GET/POST) dan react-hook-form; panel memakai Popover API (tidak terpotong dialog) dan tampil di bagian atas layar pada ponsel.
+
+## Input rupiah dan laporan pemeliharaan berulang
+
+- `InputRupiah` (src/components/ui/input-rupiah.tsx): tampil 1.000.000,50 (titik ribuan, koma desimal, maks 2 desimal), nilai terkirim "1000000.5". Dipakai di Nilai beli, Estimasi nilai jual, dan Biaya.
+- Laporan pemeliharaan tetap hanya untuk aset berstatus Tersedia (aset dipinjam dikembalikan dulu). Setelah pemeliharaan selesai/dibatalkan, aset kembali Tersedia sehingga dapat dilaporkan lagi bila rusak kembali.
+- `Select` mendukung lencana status berwarna per pilihan lewat atribut `data-badge` / `data-nada` pada `<option>`.

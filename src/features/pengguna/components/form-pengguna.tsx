@@ -96,7 +96,7 @@ export function FormPengguna({ id, nilaiAwal, akunSendiri = false }: FormPenggun
               </label>
             </FormField>
           </div>
-          <div className="flex justify-end gap-2 border-t border-border pt-4">
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end border-t border-border pt-4">
             <Link href="/pengguna" className={varianTombol({ varian: "garis" })}>
               Batal
             </Link>

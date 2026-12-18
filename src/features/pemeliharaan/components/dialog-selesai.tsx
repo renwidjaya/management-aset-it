@@ -13,7 +13,9 @@ import { FormDialog } from "@/components/shared/form-dialog";
 import { FormField } from "@/components/shared/form-field";
 import { tampilkanToast } from "@/components/shared/toast";
 import { Button } from "@/components/ui/button";
-import { Input, Select, Textarea } from "@/components/ui/input";
+import { InputRupiah } from "@/components/ui/input-rupiah";
+import { InputTanggal } from "@/components/ui/input-tanggal";
+import { Select, Textarea } from "@/components/ui/input";
 import { skemaSelesaiPemeliharaan } from "@/lib/validations/pemeliharaan";
 import { selesaikanPemeliharaanAksi } from "@/server/actions/pemeliharaan.actions";
 
@@ -72,10 +74,10 @@ export function DialogSelesai({ idPemeliharaan, hariIni }: { idPemeliharaan: num
         menyimpan={isSubmitting}
       >
         <FormField label="Tanggal selesai" htmlFor="tanggalSelesai" galat={errors.tanggalSelesai?.message} wajib>
-          <Input id="tanggalSelesai" type="date" aria-invalid={!!errors.tanggalSelesai} {...register("tanggalSelesai")} />
+          <InputTanggal id="tanggalSelesai" aria-invalid={!!errors.tanggalSelesai} {...register("tanggalSelesai")} />
         </FormField>
         <FormField label="Biaya (Rp)" htmlFor="biaya" galat={errors.biaya?.message}>
-          <Input id="biaya" type="number" min={0} step="0.01" inputMode="decimal" {...register("biaya")} />
+          <InputRupiah id="biaya" {...register("biaya")} />
         </FormField>
         <FormField label="Kondisi aset setelah perbaikan" htmlFor="kondisiSetelah" galat={errors.kondisiSetelah?.message} wajib>
           <Select id="kondisiSetelah" {...register("kondisiSetelah")}>

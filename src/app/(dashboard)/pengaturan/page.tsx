@@ -25,15 +25,15 @@ export default async function HalamanPengaturan() {
             <dl className="divide-y divide-border text-sm">
               <div className="grid grid-cols-1 gap-1 py-2 sm:grid-cols-3">
                 <dt className="text-neutral">Nama</dt>
-                <dd className="sm:col-span-2">{sesi.nama}</dd>
+                <dd className="min-w-0 break-words font-medium sm:col-span-2 sm:font-normal">{sesi.nama}</dd>
               </div>
               <div className="grid grid-cols-1 gap-1 py-2 sm:grid-cols-3">
                 <dt className="text-neutral">Username</dt>
-                <dd className="sm:col-span-2">{sesi.username}</dd>
+                <dd className="min-w-0 break-words font-medium sm:col-span-2 sm:font-normal">{sesi.username}</dd>
               </div>
               <div className="grid grid-cols-1 gap-1 py-2 sm:grid-cols-3">
                 <dt className="text-neutral">Peran</dt>
-                <dd className="sm:col-span-2">
+                <dd className="min-w-0 break-words font-medium sm:col-span-2 sm:font-normal">
                   <StatusBadge status={sesi.peran} />
                 </dd>
               </div>

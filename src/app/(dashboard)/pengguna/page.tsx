@@ -6,6 +6,7 @@ import { Pencil, Plus } from "lucide-react";
 import Link from "next/link";
 import { DataTable, type Kolom } from "@/components/shared/data-table";
 import { FilterDropdown } from "@/components/shared/filter-dropdown";
+import { FilterBar } from "@/components/shared/filter-bar";
 import { PageHeader } from "@/components/shared/page-header";
 import { Pagination } from "@/components/shared/pagination";
 import { SearchInput } from "@/components/shared/search-input";
@@ -86,7 +87,7 @@ export default async function HalamanPengguna({ searchParams }: { searchParams: 
           </Link>
         }
       />
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <FilterBar>
         <SearchInput placeholder="Cari nama atau username..." />
         <FilterDropdown
           nama="peran"
@@ -104,7 +105,7 @@ export default async function HalamanPengguna({ searchParams }: { searchParams: 
             { nilai: "nonaktif", label: "Nonaktif" },
           ]}
         />
-      </div>
+      </FilterBar>
       <DataTable
         kolom={kolom}
         data={data}

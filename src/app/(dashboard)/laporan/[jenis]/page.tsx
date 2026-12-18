@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { FormField } from "@/components/shared/form-field";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button, varianTombol } from "@/components/ui/button";
+import { InputTanggal } from "@/components/ui/input-tanggal";
 import { Input, Select } from "@/components/ui/input";
 import { TombolCetak } from "@/features/laporan/components/tombol-cetak";
 import { bacaFilterLaporan, filterKeQuery } from "@/features/laporan/query";
@@ -55,17 +56,19 @@ export default async function HalamanJenisLaporan({ params, searchParams }: { pa
           }
         />
 
-        <form method="get" className="mb-6 grid grid-cols-1 gap-3 rounded-lg border border-border bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
+        <form method="get" className="mb-6 grid grid-cols-2 items-end gap-3 rounded-2xl border border-border bg-card p-4 lg:grid-cols-4">
+          <div className="col-span-2 sm:col-span-1">
           <FormField label="Kata kunci" htmlFor="q">
             <Input id="q" name="q" defaultValue={filter.q ?? ""} maxLength={100} autoComplete="off" />
           </FormField>
+          </div>
           {meta.tanggal ? (
             <>
               <FormField label={`${meta.tanggal}: dari`} htmlFor="dari">
-                <Input id="dari" name="dari" type="date" defaultValue={filter.dari ?? ""} />
+                <InputTanggal id="dari" name="dari" defaultValue={filter.dari ?? ""} />
               </FormField>
               <FormField label={`${meta.tanggal}: sampai`} htmlFor="sampai">
-                <Input id="sampai" name="sampai" type="date" defaultValue={filter.sampai ?? ""} />
+                <InputTanggal id="sampai" name="sampai" defaultValue={filter.sampai ?? ""} />
               </FormField>
             </>
           ) : null}
@@ -102,7 +105,7 @@ export default async function HalamanJenisLaporan({ params, searchParams }: { pa
               </Select>
             </FormField>
           ) : null}
-          <div className="flex items-end gap-2">
+          <div className="col-span-2 flex items-end gap-2 sm:col-span-1 max-sm:[&>*]:flex-1">
             <Button type="submit">Terapkan</Button>
             <Link href={`/laporan/${jenis}`} className={varianTombol({ varian: "garis" })}>
               Reset
@@ -111,7 +114,7 @@ export default async function HalamanJenisLaporan({ params, searchParams }: { pa
         </form>
       </div>
 
-      <article aria-label={laporan.judul} className="rounded-lg border border-border bg-card p-5 print:border-0 print:p-0">
+      <article aria-label={laporan.judul} className="rounded-2xl border border-border bg-card p-4 sm:p-5 print:border-0 print:p-0">
         {/* div, bukan <header>: aturan cetak global menyembunyikan semua elemen header (bilah atas aplikasi) */}
         <div className="mb-4">
           <h2 className="text-lg font-semibold">{laporan.judul}</h2>
@@ -131,12 +134,13 @@ export default async function HalamanJenisLaporan({ params, searchParams }: { pa
           </dl>
         ) : null}
         {laporan.terpotong ? <p className="mb-3 text-sm text-warning-text">Data dipotong pada batas baris laporan. Persempit filter untuk melihat semuanya.</p> : null}
+        <p className="mb-2 text-xs text-neutral md:hidden print:hidden">Geser tabel ke samping untuk melihat kolom lainnya.</p>
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-sm">
+          <table className="w-full min-w-[40rem] border-collapse text-sm print:min-w-0">
             <thead>
               <tr className="bg-muted">
                 {laporan.kolom.map((k) => (
-                  <th key={k.judul} scope="col" className={cn("border border-border px-2 py-1.5 font-semibold", k.rata === "kanan" ? "text-right" : "text-left")}>
+                  <th key={k.judul} scope="col" className={cn("border border-border px-2 py-1.5 font-semibold max-md:whitespace-nowrap print:whitespace-normal", k.rata === "kanan" ? "text-right" : "text-left")}>
                     {k.judul}
                   </th>
                 ))}
@@ -153,7 +157,7 @@ export default async function HalamanJenisLaporan({ params, searchParams }: { pa
                 laporan.baris.map((b, i) => (
                   <tr key={i} className="break-inside-avoid">
                     {b.map((sel, j) => (
-                      <td key={j} className={cn("border border-border px-2 py-1.5 align-top", laporan.kolom[j]?.rata === "kanan" ? "text-right tabular-nums" : "text-left")}>
+                      <td key={j} className={cn("border border-border px-2 py-1.5 align-top", String(sel ?? "").length <= 24 ? "max-md:whitespace-nowrap print:whitespace-normal" : "max-md:min-w-56 print:min-w-0", laporan.kolom[j]?.rata === "kanan" ? "text-right tabular-nums" : "text-left")}>
                         {sel}
                       </td>
                     ))}

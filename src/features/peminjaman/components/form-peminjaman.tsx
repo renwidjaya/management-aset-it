@@ -12,6 +12,7 @@ import { FormField } from "@/components/shared/form-field";
 import { tampilkanToast } from "@/components/shared/toast";
 import { Button, varianTombol } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { InputTanggal } from "@/components/ui/input-tanggal";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { skemaPeminjamanBaru, skemaPeminjamanUbah } from "@/lib/validations/peminjaman";
 import { buatPeminjamanAksi, ubahPeminjamanAksi } from "@/server/actions/peminjaman.actions";
@@ -95,14 +96,14 @@ export function FormPeminjaman({ id, nilaiAwal, asetTersedia = [], labelAset }: 
             </FormField>
           </div>
           <FormField label="Tanggal pinjam" htmlFor="tanggalPinjam" galat={errors.tanggalPinjam?.message} wajib>
-            <Input id="tanggalPinjam" type="date" aria-invalid={!!errors.tanggalPinjam} {...register("tanggalPinjam")} />
+            <InputTanggal id="tanggalPinjam" aria-invalid={!!errors.tanggalPinjam} {...register("tanggalPinjam")} />
           </FormField>
           <FormField label="Rencana kembali" htmlFor="tanggalRencanaKembali" galat={errors.tanggalRencanaKembali?.message} wajib>
-            <Input id="tanggalRencanaKembali" type="date" aria-invalid={!!errors.tanggalRencanaKembali} {...register("tanggalRencanaKembali")} />
+            <InputTanggal id="tanggalRencanaKembali" aria-invalid={!!errors.tanggalRencanaKembali} {...register("tanggalRencanaKembali")} />
           </FormField>
         </CardContent>
       </Card>
-      <div className="flex justify-end gap-2">
+      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <Link href={modeUbah ? `/peminjaman/${id}` : "/peminjaman"} className={varianTombol({ varian: "garis" })}>
           Batal
         </Link>

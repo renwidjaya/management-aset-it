@@ -6,6 +6,7 @@ import { Eye, Plus } from "lucide-react";
 import Link from "next/link";
 import { DataTable, type Kolom } from "@/components/shared/data-table";
 import { FilterDropdown } from "@/components/shared/filter-dropdown";
+import { FilterBar } from "@/components/shared/filter-bar";
 import { PageHeader } from "@/components/shared/page-header";
 import { Pagination } from "@/components/shared/pagination";
 import { SearchInput } from "@/components/shared/search-input";
@@ -70,7 +71,7 @@ export default async function HalamanPemeliharaan({ searchParams }: { searchPara
           ) : null
         }
       />
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <FilterBar>
         <SearchInput placeholder="Cari masalah, kode atau nama aset..." />
         <FilterDropdown
           nama="status"
@@ -82,7 +83,7 @@ export default async function HalamanPemeliharaan({ searchParams }: { searchPara
             { nilai: "dibatalkan", label: "Dibatalkan" },
           ]}
         />
-      </div>
+      </FilterBar>
       <DataTable
         kolom={kolom}
         data={data}

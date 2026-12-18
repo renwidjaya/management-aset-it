@@ -46,7 +46,7 @@ export function AktivitasTerbaru({ data }: { data: Aktivitas[] }) {
             aria-pressed={saring === p.nilai}
             onClick={() => setSaring(p.nilai)}
             className={cn(
-              "rounded-full px-3 py-1 text-xs font-semibold transition-all active:scale-95 pointer-coarse:px-3.5 pointer-coarse:py-2",
+              "rounded-full px-3 py-1 text-xs font-semibold transition-all active:scale-95 max-lg:px-3.5 max-lg:py-2 pointer-coarse:px-3.5 pointer-coarse:py-2",
               saring === p.nilai ? "bg-primary text-primary-foreground shadow-sm" : "bg-muted text-neutral hover:text-foreground",
             )}
           >

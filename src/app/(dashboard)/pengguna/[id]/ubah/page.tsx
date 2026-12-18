@@ -24,7 +24,7 @@ export default async function HalamanUbahPengguna({ params }: { params: Promise<
 
   return (
     <>
-      <PageHeader judul="Ubah Pengguna" deskripsi={`@${pengguna.username}`} />
+      <PageHeader judul="Ubah Pengguna" labelJalur={{ href: `/pengguna/${pengguna.id}`, label: `@${pengguna.username}` }} deskripsi={`@${pengguna.username}`} />
       <FormPengguna
         id={pengguna.id}
         akunSendiri={pengguna.id === sesi.id}

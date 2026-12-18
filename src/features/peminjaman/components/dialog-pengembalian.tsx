@@ -13,7 +13,8 @@ import { FormDialog } from "@/components/shared/form-dialog";
 import { FormField } from "@/components/shared/form-field";
 import { tampilkanToast } from "@/components/shared/toast";
 import { Button } from "@/components/ui/button";
-import { Input, Select, Textarea } from "@/components/ui/input";
+import { InputTanggal } from "@/components/ui/input-tanggal";
+import { Select, Textarea } from "@/components/ui/input";
 import { skemaPengembalian } from "@/lib/validations/peminjaman";
 import { catatPengembalianAksi } from "@/server/actions/peminjaman.actions";
 
@@ -71,7 +72,7 @@ export function DialogPengembalian({ idPeminjaman, hariIni }: { idPeminjaman: nu
         menyimpan={isSubmitting}
       >
         <FormField label="Tanggal kembali" htmlFor="tanggalKembali" galat={errors.tanggalKembali?.message} wajib>
-          <Input id="tanggalKembali" type="date" aria-invalid={!!errors.tanggalKembali} {...register("tanggalKembali")} />
+          <InputTanggal id="tanggalKembali" aria-invalid={!!errors.tanggalKembali} {...register("tanggalKembali")} />
         </FormField>
         <FormField label="Kondisi saat kembali" htmlFor="kondisiKembali" galat={errors.kondisiKembali?.message} wajib>
           <Select id="kondisiKembali" {...register("kondisiKembali")}>

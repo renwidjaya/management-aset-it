@@ -28,7 +28,7 @@ Aplikasi punya dua peran. Menu yang tampil menyesuaikan peran Anda.
 Peminjaman yang melewati tanggal rencana kembali ditandai **Terlambat** di daftar dan dashboard.
 
 ## Pemeliharaan
-*Pemeliharaan → Laporkan Pemeliharaan* (hanya aset Tersedia) → status aset menjadi **Pemeliharaan**. Lanjutkan dengan **Mulai Proses**, lalu **Selesaikan** (tanggal, biaya, kondisi setelah perbaikan) atau **Batalkan**; aset kembali Tersedia.
+*Pemeliharaan → Laporkan Pemeliharaan* (hanya aset Tersedia) → status aset menjadi **Pemeliharaan**. Lanjutkan dengan **Mulai Proses**, lalu **Selesaikan** (tanggal, biaya, kondisi setelah perbaikan) atau **Batalkan**; aset kembali Tersedia dan dapat dilaporkan lagi bila rusak kembali.
 
 ## Aset, penugasan, dan riwayat
 - Tambah/ubah aset di menu *Manajemen Aset*. Kode aset harus unik. Kondisi *Tidak Layak* wajib disertai keterangan.

@@ -35,7 +35,7 @@ export function Dialog({ terbuka, onTutup, judul, deskripsi, children, className
         if (e.target === ref.current) onTutup();
       }}
       className={cn(
-        "m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl max-sm:mb-0 max-sm:mt-auto max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none max-sm:max-h-[92dvh] border border-border bg-card p-0 text-foreground shadow-2xl backdrop:bg-black/50",
+        "m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl max-sm:mb-0 max-sm:mt-auto max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none max-sm:max-h-[92dvh] border border-border bg-card p-0 text-left text-foreground shadow-2xl backdrop:bg-black/50",
         className,
       )}
     >
@@ -44,7 +44,7 @@ export function Dialog({ terbuka, onTutup, judul, deskripsi, children, className
           <h2 className="text-base font-bold">{judul}</h2>
           {deskripsi ? <p className="mt-1 text-sm text-neutral">{deskripsi}</p> : null}
         </div>
-        <button type="button" onClick={onTutup} aria-label="Tutup" className="rounded-full p-1.5 text-neutral transition-colors hover:bg-muted hover:text-foreground">
+        <button type="button" onClick={onTutup} aria-label="Tutup" className="rounded-full p-1.5 text-neutral transition-colors hover:bg-muted hover:text-foreground max-sm:p-2.5">
           <X className="h-4 w-4" />
         </button>
       </div>

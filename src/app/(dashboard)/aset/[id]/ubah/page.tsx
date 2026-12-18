@@ -51,7 +51,7 @@ export default async function HalamanUbahAset({ params }: { params: Promise<{ id
 
   return (
     <>
-      <PageHeader judul="Ubah Aset" deskripsi={`${aset.kode} · ${aset.nama}`} />
+      <PageHeader judul="Ubah Aset" labelJalur={{ href: `/aset/${aset.id}`, label: aset.kode }} deskripsi={`${aset.kode} · ${aset.nama}`} />
       <FormAset
         id={aset.id}
         nilaiAwal={nilaiAwal}

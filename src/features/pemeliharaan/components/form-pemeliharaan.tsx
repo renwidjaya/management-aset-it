@@ -12,7 +12,8 @@ import { FormField } from "@/components/shared/form-field";
 import { tampilkanToast } from "@/components/shared/toast";
 import { Button, varianTombol } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input, Select, Textarea } from "@/components/ui/input";
+import { InputTanggal } from "@/components/ui/input-tanggal";
+import { Select, Textarea } from "@/components/ui/input";
 import { skemaLaporPemeliharaan } from "@/lib/validations/pemeliharaan";
 import { laporPemeliharaanAksi } from "@/server/actions/pemeliharaan.actions";
 
@@ -64,7 +65,7 @@ export function FormPemeliharaan({ asetTersedia, hariIni, idAsetAwal }: { asetTe
             </FormField>
           </div>
           <FormField label="Tanggal laporan" htmlFor="tanggalLaporan" galat={errors.tanggalLaporan?.message} wajib>
-            <Input id="tanggalLaporan" type="date" aria-invalid={!!errors.tanggalLaporan} {...register("tanggalLaporan")} />
+            <InputTanggal id="tanggalLaporan" aria-invalid={!!errors.tanggalLaporan} {...register("tanggalLaporan")} />
           </FormField>
           <div className="sm:col-span-2">
             <FormField label="Deskripsi masalah" htmlFor="deskripsi" galat={errors.deskripsi?.message} wajib>
@@ -73,7 +74,7 @@ export function FormPemeliharaan({ asetTersedia, hariIni, idAsetAwal }: { asetTe
           </div>
         </CardContent>
       </Card>
-      <div className="flex justify-end gap-2">
+      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <Link href="/pemeliharaan" className={varianTombol({ varian: "garis" })}>
           Batal
         </Link>

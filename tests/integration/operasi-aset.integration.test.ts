@@ -155,7 +155,6 @@ describe.skipIf(!URL_UJI)("operasi aset terhadap MySQL nyata", () => {
       const a = await buatAset();
       const id = await rawat.laporPemeliharaan(v.skemaLaporPemeliharaan.parse({ idAset: a, tanggalLaporan: "2026-12-01", deskripsi: "Mati total" }), admin);
       expect(await statusAset(a)).toBe("pemeliharaan");
-      await expect(rawat.laporPemeliharaan(v.skemaLaporPemeliharaan.parse({ idAset: a, tanggalLaporan: "2026-12-01", deskripsi: "Lagi" }), admin)).rejects.toThrow(/pemeliharaan/);
       await expect(aset.hapusAset(a, admin)).rejects.toThrow(/pemeliharaan/);
 
       await rawat.prosesPemeliharaan(id, admin);
@@ -183,6 +182,18 @@ describe.skipIf(!URL_UJI)("operasi aset terhadap MySQL nyata", () => {
       await expect(rawat.laporPemeliharaan(v.skemaLaporPemeliharaan.parse({ idAset: a, tanggalLaporan: "2026-12-01", deskripsi: "x" }), admin)).rejects.toThrow(/dipinjam/);
       const nonaktif = await buatAset({ statusAset: "nonaktif" });
       await expect(rawat.laporPemeliharaan(v.skemaLaporPemeliharaan.parse({ idAset: nonaktif, tanggalLaporan: "2026-12-01", deskripsi: "x" }), admin)).rejects.toThrow(/nonaktif/);
+    });
+
+    it("aset yang sudah dalam pemeliharaan atau sedang dipinjam tidak bisa dilaporkan; setelah selesai bisa dilaporkan lagi", async () => {
+      const v = await import("@/lib/validations/pemeliharaan");
+      const lapor = (idAset: number, deskripsi: string) => rawat.laporPemeliharaan(v.skemaLaporPemeliharaan.parse({ idAset, tanggalLaporan: "2026-12-01", deskripsi }), admin);
+      const a = await buatAset();
+      const id1 = await lapor(a, "Layar mati");
+      await expect(lapor(a, "Keyboard rusak")).rejects.toThrow(/pemeliharaan/);
+      await rawat.selesaikanPemeliharaan(id1, v.skemaSelesaiPemeliharaan.parse({ tanggalSelesai: "2026-12-02", kondisiSetelah: "layak" }), admin);
+      expect(await statusAset(a)).toBe("tersedia");
+      await lapor(a, "Rusak lagi");
+      expect(await statusAset(a)).toBe("pemeliharaan");
     });
 
     it("selesai dengan kondisi Tidak Layak menyimpan keterangan", async () => {

@@ -3,12 +3,15 @@
 // www.renwidjaya.my.id
 "use client";
 
-import { Bell, ChevronRight, LogOut } from "lucide-react";
+import { ChevronRight, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
 import { Lambang } from "@/components/layouts/logo";
 import { PengaturanTampilan } from "@/components/shared/pengaturan-tampilan";
+import { LoncengNotifikasi } from "@/features/notifikasi/components/lonceng-notifikasi";
 import { LABEL_SEGMEN } from "@/lib/navigasi";
+import { ambilLabelJalur, langgananLabelJalur, versiLabelJalur } from "@/lib/utils/label-jalur";
 import { keluar } from "@/server/actions/auth.actions";
 import type { PenggunaSesi } from "@/types";
 
@@ -20,20 +23,24 @@ interface HeaderProps {
   jumlahNotifikasi?: number;
 }
 
+/** Segmen detail yang tidak punya halaman sendiri (hanya ada /ubah), ditampilkan sebagai teks biasa. */
+const TANPA_HALAMAN = /^\/pengguna\/[^/]+$/;
+
 function Breadcrumb() {
   const pathname = usePathname();
+  useSyncExternalStore(langgananLabelJalur, versiLabelJalur, () => 0);
   const segmen = pathname.split("/").filter(Boolean);
   return (
     <nav aria-label="Breadcrumb" className="hidden items-center gap-1 text-sm text-neutral sm:flex">
       {segmen.map((s, i) => {
         const href = `/${segmen.slice(0, i + 1).join("/")}`;
-        const label = LABEL_SEGMEN[s] ?? decodeURIComponent(s);
+        const label = LABEL_SEGMEN[s] ?? ambilLabelJalur(href) ?? decodeURIComponent(s);
         const terakhir = i === segmen.length - 1;
         return (
           <span key={href} className="flex items-center gap-1">
             {i > 0 ? <ChevronRight className="h-3.5 w-3.5" aria-hidden /> : null}
-            {terakhir ? (
-              <span aria-current="page" className="font-medium text-foreground">
+            {terakhir || TANPA_HALAMAN.test(href) ? (
+              <span aria-current={terakhir ? "page" : undefined} className={terakhir ? "font-medium text-foreground" : undefined}>
                 {label}
               </span>
             ) : (
@@ -60,14 +67,7 @@ export function Header({ pengguna, jumlahNotifikasi = 0 }: HeaderProps) {
       </div>
       <div className="flex items-center gap-2 sm:gap-3">
         <PengaturanTampilan />
-        <button type="button" aria-label={`Notifikasi (${jumlahNotifikasi})`} className="relative rounded-full p-2 text-neutral transition-colors hover:bg-muted hover:text-foreground">
-          <Bell className={`h-5 w-5 ${jumlahNotifikasi > 0 ? "animate-lonceng" : ""}`} />
-          {jumlahNotifikasi > 0 ? (
-            <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 animate-denyut items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-primary-foreground">
-              {jumlahNotifikasi}
-            </span>
-          ) : null}
-        </button>
+        <LoncengNotifikasi jumlah={jumlahNotifikasi} />
         <div className="flex items-center gap-3">
           <div aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#3b6df0] to-[#12a58a] text-sm font-bold text-white shadow-sm">
             {inisial}

@@ -34,7 +34,7 @@ function Baris({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid grid-cols-1 gap-1 py-2 sm:grid-cols-3 sm:gap-4">
       <dt className="text-sm text-neutral">{label}</dt>
-      <dd className="text-sm sm:col-span-2">{children || <span className="text-neutral">-</span>}</dd>
+      <dd className="min-w-0 break-words text-sm font-medium max-lg:[&_a]:inline-block max-lg:[&_a]:py-1.5 sm:col-span-2 sm:font-normal">{children || <span className="text-neutral">-</span>}</dd>
     </div>
   );
 }
@@ -64,6 +64,7 @@ export default async function HalamanDetailAset({ params }: { params: Promise<{ 
     <>
       <PageHeader
         judul={aset.nama}
+        labelJalur={{ href: `/aset/${aset.id}`, label: aset.kode }}
         deskripsi={`${aset.kode} · ${aset.kategori}`}
         aksi={
           <>
@@ -179,7 +180,7 @@ export default async function HalamanDetailAset({ params }: { params: Promise<{ 
                 <ul className="divide-y divide-border text-sm">
                   {pinjam.data.map((m) => (
                     <li key={m.id} className="flex items-center justify-between gap-3 px-5 py-3">
-                      <Link href={`/peminjaman/${m.id}`} className="text-primary hover:underline">
+                      <Link href={`/peminjaman/${m.id}`} className="-my-3 min-w-0 py-3 text-primary hover:underline">
                         {m.namaPeminjam} · {formatTanggal(m.tanggalPinjam)}
                       </Link>
                       <StatusBadge status={m.status} />
@@ -198,7 +199,7 @@ export default async function HalamanDetailAset({ params }: { params: Promise<{ 
                 <ul className="divide-y divide-border text-sm">
                   {pelihara.data.map((m) => (
                     <li key={m.id} className="flex items-center justify-between gap-3 px-5 py-3">
-                      <Link href={`/pemeliharaan/${m.id}`} className="line-clamp-1 text-primary hover:underline">
+                      <Link href={`/pemeliharaan/${m.id}`} className="-my-3 line-clamp-1 min-w-0 py-3 text-primary hover:underline">
                         {formatTanggal(m.tanggalLaporan)} · {m.deskripsi}
                       </Link>
                       <StatusBadge status={m.status} />

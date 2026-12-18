@@ -25,7 +25,7 @@ export default async function HalamanUbahPeminjaman({ params }: { params: Promis
   if (!STATUS_BISA_DIUBAH.includes(p.status)) redirect(`/peminjaman/${id}`);
   return (
     <>
-      <PageHeader judul="Ubah Peminjaman" />
+      <PageHeader judul="Ubah Peminjaman" labelJalur={{ href: `/peminjaman/${p.id}`, label: p.kodeAset }} />
       <FormPeminjaman
         id={p.id}
         labelAset={`${p.kodeAset} · ${p.namaAset}`}

@@ -88,7 +88,7 @@ export function DonatInteraktif({ data, judulTengah, satuan = "aset" }: { data: 
               <span className="w-10 text-right text-xs text-neutral tabular-nums">{total ? Math.round((d.nilai / total) * 100) : 0}%</span>
             </>
           );
-          const kelas = cn("flex items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-sm transition-all", aktif === i ? "bg-muted translate-x-1" : "hover:bg-muted/70");
+          const kelas = cn("flex items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-sm transition-all max-sm:py-2.5", aktif === i ? "bg-muted translate-x-1" : "hover:bg-muted/70");
           return (
             <li key={d.label} onMouseEnter={() => setAktif(i)} onMouseLeave={() => setAktif(null)}>
               {d.href ? (

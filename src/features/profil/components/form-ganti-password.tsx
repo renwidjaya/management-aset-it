@@ -55,7 +55,7 @@ export function FormGantiPassword({ username }: { username: string }) {
       <FormField label="Ulangi kata sandi baru" htmlFor="konfirmasi" galat={errors.konfirmasi?.message} wajib>
         <Input id="konfirmasi" type="password" autoComplete="new-password" aria-invalid={!!errors.konfirmasi} {...register("konfirmasi")} />
       </FormField>
-      <Button type="submit" disabled={isSubmitting}>
+      <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
         {isSubmitting ? "Menyimpan..." : "Ganti Kata Sandi"}
       </Button>
     </form>

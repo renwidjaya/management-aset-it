@@ -32,7 +32,7 @@ interface StatCardProps {
 export function StatCard({ judul, nilai, keterangan, ikon, nada = "primer", urut = 0, href }: StatCardProps) {
   const kartu = (
     <Card
-      className="urut group relative flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
+      className="urut group relative flex h-full flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
       style={{ "--urut": urut } as React.CSSProperties}
     >
       {ikon ? (
@@ -49,7 +49,7 @@ export function StatCard({ judul, nilai, keterangan, ikon, nada = "primer", urut
     </Card>
   );
   return href ? (
-    <Link href={href} className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+    <Link href={href} className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
       {kartu}
     </Link>
   ) : (
