@@ -109,6 +109,8 @@ describe("SQL tidak menyisipkan input pengguna", () => {
     /^kolom\.map\(\(c\) => `\$\{c\} LIKE \?`\)\.join\(" OR "\)$/,
     /^label$/,
     /^kunci( \? " FOR UPDATE( OF [a-z])?" : "")?$/,
+    // klausa kunci khusus dialek (MySQL/TiDB); alias dan nama tabel adalah literal di kode
+    /^kunci \? await klausaKunci\("[a-z]", "[a-z_]+"\) : ""$/,
     /^ambil\("r\.data_(lama|baru)", "(penanggungJawab|catatan)"\)$/,
   ];
 

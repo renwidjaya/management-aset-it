@@ -32,6 +32,8 @@ export interface KonfigDb {
   database: string;
   timezone: string;
   batasKoneksi: number;
+  /** Opsi TLS untuk database di cloud (mis. TiDB Cloud). Tidak diisi = tanpa TLS. */
+  ssl?: { rejectUnauthorized: boolean; minVersion?: string };
 }
 
 let cacheEnv: Env | undefined;
@@ -49,6 +51,23 @@ export function ambilEnv(): Env {
   return cacheEnv;
 }
 
+/**
+ * Membaca opsi TLS dari parameter `?ssl=` pada DATABASE_URL:
+ * `?ssl=true` (TLS 1.2+ dengan verifikasi sertifikat) atau JSON `?ssl={"rejectUnauthorized":true}`.
+ */
+function bacaSsl(url: URL): KonfigDb["ssl"] {
+  const mentah = url.searchParams.get("ssl");
+  if (mentah === null || mentah === "" || mentah === "false") return undefined;
+  const dasar = { rejectUnauthorized: true, minVersion: "TLSv1.2" };
+  if (mentah === "true") return dasar;
+  try {
+    const nilai = JSON.parse(mentah) as { rejectUnauthorized?: unknown };
+    return { ...dasar, rejectUnauthorized: nilai.rejectUnauthorized !== false };
+  } catch {
+    throw new Error("Konfigurasi lingkungan tidak valid (DATABASE_URL: parameter ssl harus true atau JSON).");
+  }
+}
+
 export function ambilKonfigDb(): KonfigDb {
   const env = ambilEnv();
   const url = new URL(env.DATABASE_URL);
@@ -64,6 +83,7 @@ export function ambilKonfigDb(): KonfigDb {
     database,
     timezone: env.DB_TIMEZONE,
     batasKoneksi: env.DB_POOL_LIMIT,
+    ssl: bacaSsl(url),
   };
 }
 

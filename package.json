@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:tidb": "set -a && . ./.env.tidb && set +a && next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -18,7 +19,12 @@
     "db:seed-contoh": "tsx scripts/db.ts seed-contoh",
     "db:status": "tsx scripts/db.ts status",
     "db:seed-akun": "tsx scripts/seed-akun.ts",
-    "db:setup": "yarn db:migrate && yarn db:seed && yarn db:seed-akun && yarn db:seed-contoh"
+    "db:setup": "yarn db:migrate && yarn db:seed && yarn db:seed-akun && yarn db:seed-contoh",
+    "db:migrate:tidb": "ENV_FILE=.env.tidb tsx scripts/db.ts migrate",
+    "db:seed:tidb": "ENV_FILE=.env.tidb tsx scripts/db.ts seed",
+    "db:seed-akun:tidb": "ENV_FILE=.env.tidb tsx scripts/seed-akun.ts",
+    "db:status:tidb": "ENV_FILE=.env.tidb tsx scripts/db.ts status",
+    "db:setup:tidb": "yarn db:migrate:tidb && yarn db:seed:tidb && yarn db:seed-akun:tidb"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",

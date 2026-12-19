@@ -40,6 +40,7 @@ function buatPool(): Pool {
     user: k.user,
     password: k.password,
     database: k.database,
+    ssl: k.ssl,
     connectionLimit: k.batasKoneksi,
     waitForConnections: true,
     charset: "utf8mb4",
@@ -122,4 +123,19 @@ export async function cekKoneksiDb(): Promise<StatusDb> {
     logger.error("Cek koneksi database gagal", { error });
     return { terhubung: false, jumlahTabel: null };
   }
+}
+
+let cacheTidb: boolean | undefined;
+
+/**
+ * Klausa penguncian baris untuk satu tabel yang punya alias di query.
+ * MySQL: `FOR UPDATE OF <alias>`. TiDB membaca nama setelah OF sebagai nama tabel asli,
+ * jadi dipakai `FOR UPDATE OF <tabel>`. Deteksi sekali lewat VERSION() lalu di-cache.
+ */
+export async function klausaKunci(alias: string, tabel: string): Promise<string> {
+  if (cacheTidb === undefined) {
+    const v = await db.satu<RowDataPacket & { v: string }>("SELECT VERSION() AS v");
+    cacheTidb = /tidb/i.test(v?.v ?? "");
+  }
+  return ` FOR UPDATE OF ${cacheTidb ? tabel : alias}`;
 }

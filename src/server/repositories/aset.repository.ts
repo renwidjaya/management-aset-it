@@ -6,7 +6,7 @@ import "server-only";
 import type { RowDataPacket } from "mysql2/promise";
 import { labelLokasi } from "@/features/lokasi/types";
 import type { AsetDetailDto, AsetRingkasDto, FilterAset } from "@/features/aset/types";
-import { db, type NilaiSql, type Pelaksana } from "@/lib/db";
+import { db, klausaKunci, type NilaiSql, type Pelaksana } from "@/lib/db";
 import { polaMengandung } from "@/lib/utils/sql";
 import type { InputAset } from "@/lib/validations/aset";
 import type { KondisiAset, StatusAset } from "@/types";
@@ -125,7 +125,7 @@ export async function daftarAset(f: FilterAset, x: Pelaksana = db): Promise<{ da
 
 /** `kunci` = FOR UPDATE hanya pada baris aset (wajib di dalam transaksi). */
 export async function ambilAset(id: number, x: Pelaksana = db, kunci = false): Promise<AsetDetailDto | null> {
-  const b = await x.satu<BarisAset>(`${SELECT_ASET} WHERE a.id_aset = ? AND a.deleted_at IS NULL LIMIT 1${kunci ? " FOR UPDATE OF a" : ""}`, [id]);
+  const b = await x.satu<BarisAset>(`${SELECT_ASET} WHERE a.id_aset = ? AND a.deleted_at IS NULL LIMIT 1${kunci ? await klausaKunci("a", "aset_it") : ""}`, [id]);
   return b ? keDetail(b) : null;
 }
 

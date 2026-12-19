@@ -5,7 +5,7 @@
 import "server-only";
 import type { RowDataPacket } from "mysql2/promise";
 import type { FilterPeminjaman, PeminjamanDto } from "@/features/peminjaman/types";
-import { db, type NilaiSql, type Pelaksana } from "@/lib/db";
+import { db, klausaKunci, type NilaiSql, type Pelaksana } from "@/lib/db";
 import { polaMengandung } from "@/lib/utils/sql";
 import type { InputPeminjamanUbah } from "@/lib/validations/peminjaman";
 import type { KondisiAset, StatusPeminjaman } from "@/types";
@@ -81,7 +81,7 @@ export async function daftarPeminjaman(f: FilterPeminjaman, x: Pelaksana = db): 
 
 /** `kunci` = FOR UPDATE pada baris peminjaman (wajib di dalam transaksi). */
 export async function ambilPeminjaman(id: number, x: Pelaksana = db, kunci = false): Promise<PeminjamanDto | null> {
-  const b = await x.satu<Baris>(`${SELECT} WHERE m.id_peminjaman = ? LIMIT 1${kunci ? " FOR UPDATE OF m" : ""}`, [id]);
+  const b = await x.satu<Baris>(`${SELECT} WHERE m.id_peminjaman = ? LIMIT 1${kunci ? await klausaKunci("m", "peminjaman_aset") : ""}`, [id]);
   return b ? keDto(b) : null;
 }
 

@@ -4,10 +4,10 @@
 
 /**
  * Runner migrasi dan seed SQL.
- *   yarn db:migrate   -> menjalankan db/migrations/*.sql yang belum tercatat
- *   yarn db:seed      -> menjalankan db/seeds/*.sql (idempotent)
- *   yarn db:seed-contoh -> db/contoh/*.sql: DATA CONTOH untuk pengembangan (bukan produksi)
- *   yarn db:status    -> daftar migrasi yang sudah/ belum dijalankan
+ *   yarn db:migrate   
+ *   yarn db:seed      
+ *   yarn db:seed-contoh 
+ *   yarn db:status   
  *
  * Membaca DATABASE_URL dari .env. Migrasi yang sudah dijalankan dicatat di tabel
  * `schema_migrasi` beserta checksum; file yang diubah setelah dijalankan akan ditolak.
@@ -19,7 +19,7 @@ import path from "node:path";
 import mysql, { type Connection, type RowDataPacket } from "mysql2/promise";
 import { ambilKonfigDb } from "../src/lib/config/env";
 
-config({ path: ".env", quiet: true });
+config({ path: process.env.ENV_FILE ?? ".env", quiet: true });
 
 const RAIZ = path.resolve(__dirname, "..");
 
@@ -36,6 +36,7 @@ async function buka(): Promise<Connection> {
     user: k.user,
     password: k.password,
     database: k.database,
+    ssl: k.ssl,
     multipleStatements: true,
     charset: "utf8mb4",
   });
@@ -61,6 +62,21 @@ async function catatan(koneksi: Connection): Promise<Map<string, string>> {
   return new Map(baris.map((b) => [b.nama_file, b.checksum]));
 }
 
+async function adalahTidb(koneksi: Connection): Promise<boolean> {
+  const [baris] = await koneksi.query<(RowDataPacket & { v: string })[]>("SELECT VERSION() AS v");
+  return /tidb/i.test(baris[0]?.v ?? "");
+}
+
+/** Menghapus perintah CREATE TRIGGER (tiap perintah berakhir di titik koma pertama setelahnya). */
+function hapusTrigger(sql: string): { sql: string; jumlah: number } {
+  let jumlah = 0;
+  const hasil = sql.replace(/CREATE\s+TRIGGER[\s\S]*?;/gi, () => {
+    jumlah++;
+    return "";
+  });
+  return { sql: hasil, jumlah };
+}
+
 async function migrasi(): Promise<void> {
   const koneksi = await buka();
   try {
@@ -77,7 +93,16 @@ async function migrasi(): Promise<void> {
         continue;
       }
       console.log(`> menjalankan ${file}`);
-      await koneksi.query(sql); // DDL MySQL tidak bisa di-rollback; file harus dijalankan utuh
+      let isi = sql;
+      if (await adalahTidb(koneksi)) {
+        // TiDB tidak mendukung TRIGGER. Checksum tetap dihitung dari file asli agar sama dengan database MySQL.
+        const tanpa = hapusTrigger(sql);
+        if (tanpa.jumlah > 0) {
+          console.warn(`! TiDB terdeteksi: ${tanpa.jumlah} perintah CREATE TRIGGER dilewati (append-only hanya dijaga kode aplikasi).`);
+        }
+        isi = tanpa.sql;
+      }
+      await koneksi.query(isi); // DDL MySQL tidak bisa di-rollback; file harus dijalankan utuh
       await koneksi.query("INSERT INTO schema_migrasi (nama_file, checksum) VALUES (?, ?)", [file, checksum]);
       dijalankan++;
     }

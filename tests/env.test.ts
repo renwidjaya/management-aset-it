@@ -48,3 +48,26 @@ describe("konfigurasi lingkungan", () => {
     expect(ambilKonfigDb().port).toBe(3306);
   });
 });
+
+describe("ambilKonfigDb: opsi TLS", () => {
+  const dasar = "mysql://u:p@gateway.contoh.tidbcloud.com:4000/app";
+  const baca = (url: string) => {
+    process.env.DATABASE_URL = url;
+    resetCacheEnv();
+    return ambilKonfigDb();
+  };
+
+  it("tanpa parameter ssl = tanpa TLS", () => {
+    expect(baca(dasar).ssl).toBeUndefined();
+  });
+  it("?ssl=true mengaktifkan TLS 1.2+ dengan verifikasi sertifikat", () => {
+    expect(baca(`${dasar}?ssl=true`).ssl).toEqual({ rejectUnauthorized: true, minVersion: "TLSv1.2" });
+  });
+  it("?ssl=JSON dibaca; rejectUnauthorized bawaan true", () => {
+    expect(baca(`${dasar}?ssl={"rejectUnauthorized":true}`).ssl?.rejectUnauthorized).toBe(true);
+    expect(baca(`${dasar}?ssl={}`).ssl?.rejectUnauthorized).toBe(true);
+  });
+  it("parameter ssl tidak valid ditolak tanpa membocorkan URL", () => {
+    expect(() => baca(`${dasar}?ssl=ngawur`)).toThrow(/parameter ssl/);
+  });
+});

@@ -5,7 +5,7 @@
 import "server-only";
 import type { RowDataPacket } from "mysql2/promise";
 import type { FilterPemeliharaan, PemeliharaanDto, StatusPemeliharaan } from "@/features/pemeliharaan/types";
-import { db, type NilaiSql, type Pelaksana } from "@/lib/db";
+import { db, klausaKunci, type NilaiSql, type Pelaksana } from "@/lib/db";
 import { polaMengandung } from "@/lib/utils/sql";
 
 interface Baris extends RowDataPacket {
@@ -71,7 +71,7 @@ export async function daftarPemeliharaan(f: FilterPemeliharaan, x: Pelaksana = d
 }
 
 export async function ambilPemeliharaan(id: number, x: Pelaksana = db, kunci = false): Promise<PemeliharaanDto | null> {
-  const b = await x.satu<Baris>(`${SELECT} WHERE m.id_pemeliharaan = ? LIMIT 1${kunci ? " FOR UPDATE OF m" : ""}`, [id]);
+  const b = await x.satu<Baris>(`${SELECT} WHERE m.id_pemeliharaan = ? LIMIT 1${kunci ? await klausaKunci("m", "pemeliharaan_aset") : ""}`, [id]);
   return b ? keDto(b) : null;
 }
 

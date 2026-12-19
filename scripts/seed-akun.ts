@@ -18,7 +18,7 @@ import { z } from "zod";
 import { ambilKonfigDb } from "../src/lib/config/env";
 import { skemaPasswordBaru, skemaUsername } from "../src/lib/validations/pengguna";
 
-config({ path: ".env", quiet: true });
+config({ path: process.env.ENV_FILE ?? ".env", quiet: true });
 
 const skemaAkun = (awalan: "ADMIN" | "KEPALA") =>
   z.object({
@@ -54,6 +54,7 @@ async function utama(): Promise<void> {
     user: k.user,
     password: k.password,
     database: k.database,
+    ssl: k.ssl,
     charset: "utf8mb4",
   });
   try {
