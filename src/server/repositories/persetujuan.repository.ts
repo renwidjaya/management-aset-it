@@ -58,7 +58,7 @@ export async function daftarKeputusanTerbaru(batas: number, x: Pelaksana = db): 
        JOIN pengguna p ON p.id_pengguna = s.id_pengguna
        JOIN peminjaman_aset m ON m.id_peminjaman = s.id_peminjaman
        JOIN aset_it a ON a.id_aset = m.id_aset
-      WHERE s.disembunyikan_pada IS NULL
+      WHERE s.disembunyikan_pada IS NULL AND m.dihapus_pada IS NULL
       ORDER BY s.id_persetujuan DESC
       LIMIT ?`,
     [batas],

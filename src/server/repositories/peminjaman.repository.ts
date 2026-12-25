@@ -55,7 +55,7 @@ const keDto = (b: Baris): PeminjamanDto => ({
 });
 
 export async function daftarPeminjaman(f: FilterPeminjaman, x: Pelaksana = db): Promise<{ data: PeminjamanDto[]; total: number }> {
-  const kondisi: string[] = ["1 = 1"];
+  const kondisi: string[] = ["m.dihapus_pada IS NULL"];
   const param: NilaiSql[] = [];
   if (f.q) {
     kondisi.push("(m.nama_peminjam LIKE ? OR m.tujuan LIKE ? OR a.kode_aset LIKE ? OR a.nama_aset LIKE ?)");
@@ -126,4 +126,13 @@ export async function hitungPendingLain(idAset: number, kecualiId: number, x: Pe
     [idAset, kecualiId],
   );
   return Number(b?.jumlah ?? 0);
+}
+
+/** Soft delete: menyembunyikan peminjaman dari daftar. Mengembalikan false bila sudah terhapus. */
+export async function tandaiPeminjamanDihapus(id: number, idPengguna: number, x: Pelaksana): Promise<boolean> {
+  const h = await x.jalankan(
+    "UPDATE peminjaman_aset SET dihapus_pada = NOW(), dihapus_oleh = ? WHERE id_peminjaman = ? AND dihapus_pada IS NULL",
+    [idPengguna, id],
+  );
+  return h.affectedRows > 0;
 }

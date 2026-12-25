@@ -5,7 +5,7 @@
 import "server-only";
 import type { AsetDetailDto } from "@/features/aset/types";
 import type { FilterPeminjaman, PeminjamanDto } from "@/features/peminjaman/types";
-import { STATUS_BISA_DIBATALKAN, STATUS_BISA_DIUBAH } from "@/features/peminjaman/types";
+import { dapatDihapus, masihDipinjam, STATUS_BISA_DIBATALKAN, STATUS_BISA_DIUBAH } from "@/features/peminjaman/types";
 import { denganTransaksi, type Pelaksana } from "@/lib/db";
 import { KonflikError, TidakDitemukanError, ValidasiError } from "@/lib/utils/errors";
 import { adalahDuplikat } from "@/lib/utils/sql";
@@ -96,6 +96,42 @@ export async function batalkanPeminjaman(id: number, aktor: PenggunaSesi): Promi
     await repo.ubahStatusPeminjaman(id, "CANCELLED", tx);
     await catatAudit(
       { idPengguna: aktor.id, aksi: "peminjaman_dibatalkan", entitas: "peminjaman", idEntitas: String(id), detail: { dari: p.status } },
+      tx,
+    );
+  });
+}
+
+/**
+ * Menghapus peminjaman dari daftar (soft delete); riwayat terkait tetap tersimpan. Semua status boleh
+ * kecuali yang sedang diproses (menunggu persetujuan). Bila aset masih dipinjam, aset dibebaskan
+ * (kembali Tersedia) dan peminjaman ditandai Dibatalkan agar aset tidak tersangkut.
+ */
+export async function hapusPeminjaman(id: number, aktor: PenggunaSesi): Promise<void> {
+  await denganTransaksi(async (tx) => {
+    const p = await ambilTerkunci(id, tx);
+    if (!dapatDihapus(p)) {
+      throw new KonflikError("Peminjaman yang sedang menunggu persetujuan tidak dapat dihapus. Batalkan dahulu.");
+    }
+    if (masihDipinjam(p)) {
+      const aset = await asetRepo.ambilAset(p.idAset, tx, true);
+      if (aset) {
+        if (aset.status === "dipinjam") await asetRepo.ubahStatusAset(aset.id, "tersedia", tx);
+        await riwayat.tambahRiwayat(
+          {
+            idAset: aset.id,
+            idPengguna: aktor.id,
+            jenis: "peminjaman_dikembalikan",
+            dataLama: { statusAset: aset.status },
+            dataBaru: { statusAset: "tersedia", namaPeminjam: p.namaPeminjam, dibebaskanKarenaDihapus: true },
+          },
+          tx,
+        );
+      }
+      await repo.ubahStatusPeminjaman(id, "CANCELLED", tx);
+    }
+    if (!(await repo.tandaiPeminjamanDihapus(id, aktor.id, tx))) throw new TidakDitemukanError("Peminjaman tidak ditemukan atau sudah dihapus.");
+    await catatAudit(
+      { idPengguna: aktor.id, aksi: "peminjaman_dihapus", entitas: "peminjaman", idEntitas: String(id), detail: { status: p.status } },
       tx,
     );
   });

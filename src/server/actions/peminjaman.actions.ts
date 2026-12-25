@@ -53,6 +53,16 @@ export async function batalkanPeminjamanAksi(id: number): Promise<HasilAksi> {
   });
 }
 
+export async function hapusPeminjamanAksi(id: number): Promise<HasilAksi> {
+  return bungkusAksi(async () => {
+    const aktor = await wajibIzin("peminjaman.kelola");
+    await layanan.hapusPeminjaman(id, aktor);
+    segarkan(id);
+    revalidatePath("/persetujuan");
+    return { pesan: "Peminjaman dihapus dari daftar." };
+  });
+}
+
 export async function catatPengembalianAksi(id: number, input: unknown): Promise<HasilAksi> {
   return bungkusAksi(async () => {
     const aktor = await wajibIzin("peminjaman.kelola");

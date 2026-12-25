@@ -91,6 +91,10 @@ describe.skipIf(!URL_UJI)("operasi aset terhadap MySQL nyata", () => {
       await pinjam.batalkanPeminjaman(p1, admin);
       expect((await pinjam.ambilPeminjaman(p1)).status).toBe("CANCELLED");
       await expect(pinjam.batalkanPeminjaman(p1, admin)).rejects.toThrow();
+      // hapus dari daftar: hanya yang sudah selesai; hilang dari daftar, ambil tetap ada
+      await pinjam.hapusPeminjaman(p1, admin);
+      expect((await pinjam.daftarPeminjaman({ limit: 500, offset: 0 })).data.some((x) => x.id === p1)).toBe(false);
+      await expect(pinjam.hapusPeminjaman(p1, admin)).rejects.toThrow();
       await pinjam.kirimPeminjaman(p2, admin); // sekarang boleh
       expect(await statusAset(a)).toBe("tersedia"); // status aset baru berubah saat APPROVED (Phase 8)
     });

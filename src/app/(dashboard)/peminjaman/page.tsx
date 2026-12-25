@@ -12,12 +12,14 @@ import { Pagination } from "@/components/shared/pagination";
 import { SearchInput } from "@/components/shared/search-input";
 import { EmptyState } from "@/components/shared/states";
 import { StatusBadge } from "@/components/shared/status-badge";
+import { TombolHapus } from "@/components/shared/tombol-hapus";
 import { Badge } from "@/components/ui/badge";
 import { varianTombol } from "@/components/ui/button";
 import { bacaFilterPeminjaman } from "@/features/peminjaman/query";
-import { terlambat, type PeminjamanDto } from "@/features/peminjaman/types";
+import { dapatDihapus, masihDipinjam, terlambat, type PeminjamanDto } from "@/features/peminjaman/types";
 import { formatTanggal, hariIni } from "@/lib/utils/format";
 import type { ParamUrl } from "@/lib/utils/pagination";
+import { hapusPeminjamanAksi } from "@/server/actions/peminjaman.actions";
 import { bolehkah, wajibIzinHalaman } from "@/server/permissions";
 import { daftarPeminjaman } from "@/server/services/peminjaman.service";
 
@@ -58,12 +60,24 @@ export default async function HalamanPeminjaman({ searchParams }: { searchParams
     {
       kunci: "aksi",
       judul: "Aksi",
-      kelas: "w-20 text-right",
+      kelas: "w-28 text-right",
       render: (p) => (
-        <div className="flex justify-end">
+        <div className="flex justify-end gap-1">
           <Link href={`/peminjaman/${p.id}`} aria-label={`Detail peminjaman ${p.kodeAset}`} title="Detail" className={varianTombol({ varian: "hantu", ukuran: "ikon" })}>
             <Eye className="h-4 w-4" />
           </Link>
+          {bolehKelola && dapatDihapus(p) ? (
+            <TombolHapus
+              ikonSaja
+              aksi={hapusPeminjamanAksi.bind(null, p.id)}
+              judul={`Hapus peminjaman ${p.kodeAset}?`}
+              deskripsi={
+                masihDipinjam(p)
+                  ? "Aset ini masih dipinjam. Bila dihapus, aset otomatis kembali berstatus Tersedia. Catatan persetujuan, komentar, dan audit tetap tersimpan."
+                  : "Peminjaman ini dihapus dari daftar. Catatan persetujuan, komentar, dan audit tetap tersimpan."
+              }
+            />
+          ) : null}
         </div>
       ),
     },
