@@ -34,7 +34,7 @@ Peminjaman yang melewati tanggal rencana kembali ditandai **Terlambat** di dafta
 - Tambah/ubah aset di menu *Manajemen Aset*. Kode aset harus unik. Kondisi *Tidak Layak* wajib disertai keterangan.
 - Tombol **Tugaskan** pada detail aset mengganti penanggung jawab dan mencatatnya di riwayat.
 - Aset yang sedang dipinjam atau dipelihara tidak dapat dihapus. Aset yang dihapus disembunyikan, riwayatnya tetap tersimpan.
-- Detail aset memuat **Riwayat aset** (siapa mengubah apa dan kapan) dan **Komentar**. Komentar dan keputusan tidak dapat diubah atau dihapus.
+- Detail aset memuat **Riwayat aset** (siapa mengubah apa dan kapan) dan **Komentar**. Komentar dan keputusan tidak dapat diubah atau dihapus. Pengecualian: Kepala Cabang dapat menghapus baris di daftar **Keputusan terbaru** (halaman Persetujuan); baris itu hanya disembunyikan dari daftar, catatannya tetap tersimpan di detail peminjaman dan log audit.
 
 ## Laporan
 *Laporan* menyediakan 8 jenis. Pilih jenis, atur filter (kata kunci, tanggal, kategori, status, kondisi), klik **Terapkan**, lalu **Cetak** atau **Unduh PDF**. Setiap cetak/unduh dicatat. Laporan memuat maksimal 5.000 baris; persempit filter bila ada peringatan data terpotong.

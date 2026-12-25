@@ -20,6 +20,11 @@ describe("matriks izin (sesuai docs/requirements.md)", () => {
     expect(bolehkah("kepala_cabang", "persetujuan.putuskan")).toBe(true);
   });
 
+  it("hanya Kepala Cabang yang boleh menghapus riwayat keputusan dari daftar", () => {
+    expect(bolehkah("kepala_cabang", "persetujuan.hapusRiwayat")).toBe(true);
+    expect(bolehkah("admin", "persetujuan.hapusRiwayat")).toBe(false);
+  });
+
   it("Kepala Cabang tidak boleh mengelola data master atau transaksi", () => {
     for (const izin of [
       "pengguna.kelola",

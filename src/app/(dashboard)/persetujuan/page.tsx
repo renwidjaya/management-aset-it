@@ -8,10 +8,12 @@ import { DataTable, type Kolom } from "@/components/shared/data-table";
 import { PageHeader } from "@/components/shared/page-header";
 import { EmptyState } from "@/components/shared/states";
 import { StatusBadge } from "@/components/shared/status-badge";
+import { TombolHapus } from "@/components/shared/tombol-hapus";
 import { varianTombol } from "@/components/ui/button";
 import type { PeminjamanDto } from "@/features/peminjaman/types";
 import type { KeputusanTerbaruDto } from "@/features/persetujuan/types";
 import { formatTanggal, formatWaktu } from "@/lib/utils/format";
+import { hapusRiwayatKeputusanAksi } from "@/server/actions/persetujuan.actions";
 import { wajibIzinHalaman } from "@/server/permissions";
 import { daftarKeputusanTerbaru, daftarMenunggu } from "@/server/services/persetujuan.service";
 
@@ -65,6 +67,21 @@ export default async function HalamanPersetujuan() {
     { kunci: "keputusan", judul: "Keputusan", render: (k) => <StatusBadge status={k.keputusan} /> },
     { kunci: "pemutus", judul: "Oleh", render: (k) => k.pemutus },
     { kunci: "komentar", judul: "Komentar", render: (k) => (k.komentar ? <span className="line-clamp-2 max-w-sm">{k.komentar}</span> : <span className="text-neutral">-</span>) },
+    {
+      kunci: "aksi",
+      judul: "Aksi",
+      kelas: "w-16 text-right",
+      render: (k) => (
+        <div className="flex justify-end">
+          <TombolHapus
+            ikonSaja
+            aksi={hapusRiwayatKeputusanAksi.bind(null, k.id)}
+            judul={`Hapus riwayat ${k.kodeAset}?`}
+            deskripsi="Keputusan ini dihapus dari daftar Keputusan terbaru. Catatannya tetap tersimpan permanen di detail peminjaman dan audit."
+          />
+        </div>
+      ),
+    },
   ];
 
   return (

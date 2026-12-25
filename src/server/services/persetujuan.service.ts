@@ -81,3 +81,16 @@ export async function putuskanPeminjaman(idPeminjaman: number, input: InputKeput
     throw error;
   }
 }
+
+/**
+ * Menghapus keputusan dari daftar "Keputusan terbaru" Kepala Cabang. Catatan keputusan tetap
+ * tersimpan permanen (BR-08) dan tetap tampil di detail peminjaman; kejadian dicatat di audit.
+ */
+export async function hapusKeputusanDariDaftar(idPersetujuan: number, aktor: PenggunaSesi): Promise<void> {
+  if (aktor.peran !== "kepala_cabang") throw new DilarangError("Hanya Kepala Cabang yang dapat menghapus riwayat keputusan.");
+  await denganTransaksi(async (tx) => {
+    const berhasil = await repo.sembunyikanKeputusan(idPersetujuan, aktor.id, tx);
+    if (!berhasil) throw new TidakDitemukanError("Riwayat keputusan tidak ditemukan atau sudah dihapus.");
+    await catatAudit({ idPengguna: aktor.id, aksi: "keputusan_dihapus_dari_daftar", entitas: "persetujuan", idEntitas: String(idPersetujuan) }, tx);
+  });
+}

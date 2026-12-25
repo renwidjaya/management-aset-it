@@ -67,13 +67,20 @@ async function adalahTidb(koneksi: Connection): Promise<boolean> {
   return /tidb/i.test(baris[0]?.v ?? "");
 }
 
-/** Menghapus perintah CREATE TRIGGER (tiap perintah berakhir di titik koma pertama setelahnya). */
+/**
+ * Menghapus perintah DROP/CREATE TRIGGER. CREATE TRIGGER bisa satu perintah (berakhir di titik koma
+ * pertama) atau bersyarat `IF ... THEN ... END IF;` yang berisi titik koma di dalamnya.
+ */
 function hapusTrigger(sql: string): { sql: string; jumlah: number } {
   let jumlah = 0;
-  const hasil = sql.replace(/CREATE\s+TRIGGER[\s\S]*?;/gi, () => {
+  const hitung = () => {
     jumlah++;
     return "";
-  });
+  };
+  const hasil = sql
+    .replace(/DROP\s+TRIGGER[^;]*;/gi, "")
+    .replace(/CREATE\s+TRIGGER[^;]*?\bTHEN\b[\s\S]*?END\s+IF\s*;/gi, hitung)
+    .replace(/CREATE\s+TRIGGER[\s\S]*?;/gi, hitung);
   return { sql: hasil, jumlah };
 }
 

@@ -20,6 +20,7 @@ export const IZIN = {
   "peminjaman.kelola": ["admin"],
   "persetujuan.lihat": ["kepala_cabang"],
   "persetujuan.putuskan": ["kepala_cabang"],
+  "persetujuan.hapusRiwayat": ["kepala_cabang"],
   "komentar.tulis": ["admin", "kepala_cabang"],
   "pemeliharaan.lihat": ["admin", "kepala_cabang"],
   "pemeliharaan.kelola": ["admin"],

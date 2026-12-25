@@ -148,6 +148,20 @@ describe.skipIf(!URL_UJI)("persetujuan terhadap MySQL nyata", () => {
     await expect(db.jalankan("DELETE FROM persetujuan_peminjaman WHERE id_peminjaman = ?", [p])).rejects.toThrow();
   });
 
+  it("hapus riwayat: hilang dari daftar terbaru, baris tetap ada, hanya Kepala Cabang, tidak bisa diulang", async () => {
+    const a = await buatAset();
+    const p = await ajukan(a);
+    await putuskan(p, "APPROVED");
+    const [k] = await setuju.daftarPersetujuan(p);
+    await expect(setuju.hapusKeputusanDariDaftar(k.id, admin)).rejects.toThrow();
+    await setuju.hapusKeputusanDariDaftar(k.id, kepala);
+    expect((await setuju.daftarKeputusanTerbaru(500)).some((x) => x.id === k.id)).toBe(false);
+    expect(await setuju.daftarPersetujuan(p)).toHaveLength(1); // catatan permanen tetap ada
+    await expect(setuju.hapusKeputusanDariDaftar(k.id, kepala)).rejects.toThrow();
+    // trigger: isi tetap tidak bisa diubah, penanda tidak bisa dibatalkan
+    await expect(db.jalankan("UPDATE persetujuan_peminjaman SET disembunyikan_pada = NULL WHERE id_persetujuan = ?", [k.id])).rejects.toThrow();
+  });
+
   it("komentar pada aset dan peminjaman: tersimpan, terbaru di atas, target tidak ada ditolak", async () => {
     const a = await buatAset();
     const p = await ajukan(a);

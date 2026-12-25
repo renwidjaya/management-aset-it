@@ -29,7 +29,7 @@ Kolom asli riset tetap dipertahankan (`id_aset`, `id_kategori`, `id_pengguna`, `
 | BR-02 kode/username unik | UNIQUE `uq_aset_kode`, `uq_kategori_kode`, `uq_pengguna_username` |
 | BR-09 tolak/revisi wajib komentar | CHECK `ck_persetujuan_komentar` |
 | BR-10 tanggal kembali ≥ pinjam | CHECK `ck_peminjaman_tanggal`, `ck_peminjaman_kembali` |
-| BR-08/BR-11 riwayat tak boleh diubah | Trigger `BEFORE UPDATE/DELETE` pada `persetujuan_peminjaman`, `riwayat_aset`, `log_audit` |
+| BR-08/BR-11 riwayat tak boleh diubah | Trigger `BEFORE UPDATE/DELETE` pada `persetujuan_peminjaman`, `riwayat_aset`, `log_audit` ; migrasi 002: `persetujuan_peminjaman` hanya boleh diubah untuk mengisi `disembunyikan_pada/oleh` (sekali, dari NULL) |
 | A5 satu peminjaman aktif per aset | Kolom virtual `aset_aktif` + UNIQUE `uq_peminjaman_aset_aktif` |
 | Integritas referensial | FK `ON DELETE RESTRICT` di seluruh relasi |
 | Nilai tidak negatif | CHECK pada nilai beli/jual, biaya, masa aset |

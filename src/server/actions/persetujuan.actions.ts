@@ -25,6 +25,15 @@ export async function putuskanPeminjamanAksi(idPeminjaman: number, input: unknow
   });
 }
 
+export async function hapusRiwayatKeputusanAksi(idPersetujuan: number): Promise<HasilAksi> {
+  return bungkusAksi(async () => {
+    const aktor = await wajibIzin("persetujuan.hapusRiwayat");
+    await layanan.hapusKeputusanDariDaftar(idPersetujuan, aktor);
+    revalidatePath("/persetujuan");
+    return { pesan: "Riwayat keputusan dihapus dari daftar." };
+  });
+}
+
 export async function tambahKomentarAsetAksi(idAset: number, input: unknown): Promise<HasilAksi> {
   return bungkusAksi(async () => {
     const aktor = await wajibIzin("komentar.tulis");

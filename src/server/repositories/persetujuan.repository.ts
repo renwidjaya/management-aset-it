@@ -58,9 +58,22 @@ export async function daftarKeputusanTerbaru(batas: number, x: Pelaksana = db): 
        JOIN pengguna p ON p.id_pengguna = s.id_pengguna
        JOIN peminjaman_aset m ON m.id_peminjaman = s.id_peminjaman
        JOIN aset_it a ON a.id_aset = m.id_aset
+      WHERE s.disembunyikan_pada IS NULL
       ORDER BY s.id_persetujuan DESC
       LIMIT ?`,
     [batas],
   );
   return baris.map((b) => ({ ...keDto(b), kodeAset: b.kode_aset, namaAset: b.nama_aset, namaPeminjam: b.nama_peminjam }));
+}
+
+/**
+ * Menyembunyikan satu keputusan dari daftar "Keputusan terbaru". Baris tidak dihapus (append-only);
+ * hanya penanda yang diisi. Mengembalikan false bila tidak ada / sudah disembunyikan.
+ */
+export async function sembunyikanKeputusan(id: number, idPengguna: number, x: Pelaksana = db): Promise<boolean> {
+  const h = await x.jalankan(
+    "UPDATE persetujuan_peminjaman SET disembunyikan_pada = NOW(), disembunyikan_oleh = ? WHERE id_persetujuan = ? AND disembunyikan_pada IS NULL",
+    [idPengguna, id],
+  );
+  return h.affectedRows > 0;
 }
